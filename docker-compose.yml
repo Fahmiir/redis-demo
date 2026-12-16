@@ -1,0 +1,21 @@
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis-demo-db
+    ports:
+      - "6379:6379"
+
+  redis-demo:
+    image: redis-demo:latest
+    container_name: redis-demo-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - redis
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
